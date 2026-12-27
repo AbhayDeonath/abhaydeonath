@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf6ef">
+
+  <title>Languages</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+
+      background:
+        radial-gradient(
+          circle at 15% 15%,
+          rgba(220, 198, 166, 0.25),
+          transparent 35%
+        ),
+        radial-gradient(
+          circle at 85% 85%,
+          rgba(181, 139, 83, 0.12),
+          transparent 35%
+        ),
+        #faf6ef;
+
+      font-family: "Outfit", sans-serif;
+      color: #493c37;
+    }
+
+    .container {
+      width: min(100%, 760px);
+      min-height: 340px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+
+      padding: 65px 40px;
+
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid #e8dccb;
+      border-radius: 24px;
+
+      box-shadow:
+        0 20px 60px rgba(73, 60, 55, 0.07),
+        0 2px 8px rgba(73, 60, 55, 0.03);
+    }
+
+    h1 {
+      font-family: "IBM Plex Serif", serif;
+      font-size: clamp(46px, 8vw, 76px);
+      font-weight: 600;
+      letter-spacing: -2px;
+      text-align: center;
+      color: #493c37;
+    }
+
+    p {
+      max-width: 540px;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.8;
+      text-align: center;
+      color: #887a73;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        min-height: 280px;
+        padding: 45px 24px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <h1 id="name">Language</h1>
+
+    <p id="description"></p>
+
+  </main>
+
+  <script>
+    const languages = {
+      c: {
+        name: "C",
+        description:
+          "A general-purpose programming language that provides close control over memory and system resources."
+      },
+
+      python: {
+        name: "Python",
+        description:
+          "A high-level programming language known for its readable syntax and wide range of applications."
+      },
+
+      html: {
+        name: "HTML",
+        description:
+          "The standard markup language used to structure content on the web."
+      },
+
+      css: {
+        name: "CSS",
+        description:
+          "A stylesheet language used to control the appearance, layout, and presentation of web pages."
+      },
+
+      javascript: {
+        name: "JavaScript",
+        description:
+          "A programming language that brings interactivity and dynamic behaviour to web pages."
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const selectedLanguage = (params.get("tech") || "").toLowerCase();
+
+    const language = languages[selectedLanguage];
+
+    const nameElement = document.getElementById("name");
+    const descriptionElement = document.getElementById("description");
+
+    if (language) {
+      nameElement.textContent = language.name;
+      descriptionElement.textContent = language.description;
+
+      document.title = language.name;
+    } else {
+      nameElement.textContent = "Language Not Found";
+      descriptionElement.textContent =
+        "The requested language could not be found.";
+
+      document.title = "Language Not Found";
+    }
+  </script>
+
+</body>
+</html>
