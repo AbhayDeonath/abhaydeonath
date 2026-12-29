@@ -6,7 +6,7 @@
 
   <h1>Abhay Kumar Deonath</h1>
 
-  <h3>Mathematics &amp; Computing Student | Aspiring Developer</h3>
+  <h3>Mathematics &amp; Computing Student | Undergraduate</h3>
 
   <p>Exploring ideas, developing skills, and creating meaningful projects.</p>
 
