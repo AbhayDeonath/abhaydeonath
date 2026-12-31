@@ -99,7 +99,7 @@ A personal finance dashboard designed to help manage transactions, monitor incom
 
 **Technologies:** HTML, CSS, JavaScript
 
-**View project:** [Money](https://abhaydeonath.github.io/Money/)
+**View project:** [Money](abhaydeonath.github.io/money)
 
 ---
 
